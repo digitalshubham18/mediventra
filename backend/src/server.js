@@ -50,8 +50,13 @@ app.use('/api', rateLimit({
 }));
 
 // app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000', credentials:true }));
+const allowedOrigins = [
+  'https://mediventra-one.vercel.app',
+  'http://localhost:3000',
+];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:3000",
+  origin: allowedOrigins,
   credentials: true,
 }));
 app.use(express.json({ limit:'50mb' }));
